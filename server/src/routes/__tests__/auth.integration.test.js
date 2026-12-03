@@ -32,7 +32,8 @@ test("a newly registered user can log in with the same credentials (US-01 + US-0
   // Assert: login succeeds and identifies the same user
   expect(loginRes.status).toBe(200);
   expect(loginRes.body.user.id).toBe(registerRes.body.user.id);
-  expect(loginRes.body.user.email).toBe("bob@example.com");
+  expect(loginRes.body.user.email).toBeUndefined();
+  expect(loginRes.body.user.passwordHash).toBeUndefined();
   expect(loginRes.body.accessToken).toBeDefined();
   expect(loginRes.body.refreshToken).toBeDefined();
 
